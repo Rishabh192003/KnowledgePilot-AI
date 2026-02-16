@@ -7,6 +7,18 @@ KnowledgePilot AI is a backend conversational AI system capable of answering que
 Unlike traditional chatbots that rely purely on general model knowledge, this system retrieves contextual data from a database and generates grounded responses using an LLM.
 
 ---
+## LLM Invocation Strategy
+
+The system implements a hybrid LLM invocation mechanism.
+
+The assistant can interact with the Gemini model using two methods:
+1. Official SDK-based interaction
+2. Direct REST API request fallback
+
+This design improves reliability and debugging capability.  
+If one invocation pathway fails or returns incomplete responses, the system can still successfully obtain a model output through the alternate path.
+
+This approach simulates real-world production systems where AI services must remain available even during API inconsistencies.
 
 ## Key Features
 
@@ -31,6 +43,10 @@ Client Request
 The assistant first retrieves relevant knowledge and then generates the response, reducing hallucinations.
 
 ---
+## Grounded Responses
+
+Unlike general-purpose chatbots, the assistant answers questions based only on stored knowledge retrieved from the database.  
+This significantly reduces hallucinations and makes the system suitable for documentation assistants, support bots, and internal knowledge tools.
 
 ## Tech Stack
 
@@ -74,7 +90,7 @@ This demonstrates a stateful AI workflow agent rather than a simple chatbot.
 
 ### 1. Clone Repository
 
-git clone https://github.com/YOUR_USERNAME/knowledgepilot-ai.git
+git clone https://github.com/Rishabh192003/knowledgepilot-ai.git
 cd knowledgepilot-ai
 
 ### 2. Create Virtual Environment
